@@ -1,0 +1,91 @@
+{
+    "position": "top",
+    "height": 10,
+    "modules-left": ["niri/workspaces", "idle_inhibitor"],
+    // "modules-center": [],
+    "modules-right": ["bluetooth", "pulseaudio", "network", "backlight", "memory", "battery", "clock"],
+	"niri/workspaces": {
+		"disable-click": true
+	},
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "",
+            "deactivated": ""
+        }
+    },
+	"bluetooth": {
+		// "controller": "controller1", // specify the alias of the controller if there are more than 1 on the system
+		"format": " {status}",
+		"format-disabled": "", // an empty format will hide the module
+		"format-connected": " {num_connections} connected",
+		"tooltip-format": "{controller_alias}\t{controller_address}",
+		"tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+		"tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+		"on-click": "blueman-manager"
+	},
+    "pulseaudio": {
+        "format": "  {format_source}",
+        "format-bluetooth": " {format_source}",
+        "format-bluetooth-muted": " ",
+        "format-muted": " {format_source}", // format_source is the microphone
+        "format-source": "",
+        "format-source-muted": "",
+		"tooltip-format": "{volume}%",
+        "on-click": "pavucontrol", // pulse audio volume control (weirdname)
+		"max-volume": 100
+    },
+    "network": {
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected ",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+		"tooltip": false
+    },
+    "backlight": {
+        "format": "{percent}% {icon}",
+        "format-icons": ["", ""],
+		"tooltip": false
+    },
+	"memory": {
+		"interval": 30,
+		"format": "{}% ",
+		"max-length": 10
+	},
+	"battery": {    
+		"interval": 20,
+        "states": {
+            "good": 90,
+            "warning": 40,
+            "critical": 20
+        },
+		"format": "{capacity}% {icon}",
+		"format-icons": ["", "", "", "", ""],	
+	},
+    "clock": {
+        "format": "{:%a, %Y-%m-%d %I:%M }",
+		//"tooltip": false,
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+		"calendar": {
+			"mode"          : "year",
+			"mode-mon-col"  : 3,
+			"weeks-pos"     : "right",
+			"on-scroll"     : 1,
+			"format": {
+					  "months":     "<span color='#ffead3'><b>{}</b></span>",
+					  "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+					  "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+					  "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+					  "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+					  }
+			},
+		"actions":  {
+				"on-click-right": "mode",
+				"on-scroll-up": "tz_up",
+				"on-scroll-down": "tz_down",
+				"on-scroll-up": "shift_up",
+				"on-scroll-down": "shift_down"
+				}
+		},
+}

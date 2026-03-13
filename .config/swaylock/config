@@ -1,0 +1,33 @@
+image=/home/flan/Pictures/rei/rei.jpeg
+scaling=center
+ignore-empty-password
+show-failed-attempts
+
+# colors
+color=#000000
+
+# ring normal
+# darkgrey
+inside-color=#2d2b38 
+
+# orange
+inside-caps-lock-color=#fd5e16
+key-hl-color=#f25e16
+
+# light grey
+ring-color=#e9ebea
+inside-clear-color=#e9ebea
+
+# verifying
+
+# light grey
+inside-ver-color=#e9ebea
+
+# light blue
+ring-ver-color=#68a9fd
+
+# wrong
+ring-wrong-color=#2d2b38
+
+# blue
+inside-wrong-color=#e9ebea

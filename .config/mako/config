@@ -1,0 +1,13 @@
+default-timeout=8000
+
+text-alignment=left
+
+# light grey
+background-color=#e9ebea
+
+# dark grey
+text-color=#2d2b38
+
+border-size=1
+# light orange
+border-color=#2d2b38
